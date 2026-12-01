@@ -18,12 +18,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      
+      - name: Verify required files
+        run: |
+          test -f index.html || (echo "index.html missing" && exit 1)
+          test -f style.css  || (echo "style.css missing"  && exit 1)
+          echo "All required files present"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
